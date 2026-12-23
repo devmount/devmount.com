@@ -1,0 +1,20 @@
+# Search engines and AI search bots are welcome, AI training crawlers are not
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Bytespider
+User-agent: cohere-training-data-crawler
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: PanguBot
+User-agent: img2dataset
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://devmount.com/sitemap.xml
