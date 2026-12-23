@@ -217,7 +217,7 @@ nav:has(.nav-box:nth-child(1) input:checked) ~ section > div:nth-child(1),
 nav:has(.nav-box:nth-child(2) input:checked) ~ section > div:nth-child(2),
 nav:has(.nav-box:nth-child(3) input:checked) ~ section > div:nth-child(3),
 nav:has(.nav-box:nth-child(4) input:checked) ~ section > div:nth-child(4) {
-  opacity: 100;
+  opacity: 1;
   height: auto;
   transform: scale(1);
   overflow: initial;
@@ -341,6 +341,18 @@ nav:has(.nav-box:nth-child(4) input:checked) ~ section > div:nth-child(4) {
 }
 .hidden {
   display: none;
+}
+/* Visually hidden, but still focusable and readable by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 .flex-col {
   flex-direction: column;

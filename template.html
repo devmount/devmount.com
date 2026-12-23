@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="./style.css" />
   <meta name="generator" content="Andreas Müller" />
   <meta name="description" content="A freelance fullstack software engineer, content creator and consultant based in Berlin, Germany.">
-  <meta property="og:image" content="./img/social_preview.jpg" />
+  <meta property="og:image" content="https://devmount.com/img/social_preview.jpg" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#1b3e55" />
   <meta name="darkreader-lock" content="">
@@ -56,8 +56,8 @@
     <nav class="animate-fade-in animation-delay-300">
       <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 p-0 m-0">
         <li class="nav-box bg-accent-gradient shadow">
-          <label role="navigation" class="p-4">
-            <input type="radio" name="nav" class="hidden" />
+          <label class="p-4">
+            <input type="radio" name="nav" class="sr-only" />
             <span class="flex items-center font-semibold text-2xl tracking-wide gap-2 mb-4">
               Work
               <svg
@@ -77,8 +77,8 @@
           </label>
         </li>
         <li class="nav-box bg-accent-gradient shadow">
-          <label role="navigation" class="p-4">
-            <input type="radio" name="nav" class="hidden" />
+          <label class="p-4">
+            <input type="radio" name="nav" class="sr-only" />
             <span class="flex items-center font-semibold text-2xl tracking-wide gap-2 mb-4">
               Projects
               <svg
@@ -97,8 +97,8 @@
           </label>
         </li>
         <li class="nav-box bg-accent-gradient shadow">
-          <label role="navigation" class="p-4">
-            <input type="radio" name="nav" class="hidden" />
+          <label class="p-4">
+            <input type="radio" name="nav" class="sr-only" />
             <span class="flex items-center font-semibold text-2xl tracking-wide gap-2 mb-4">
               Articles
               <svg
@@ -118,8 +118,8 @@
           </label>
         </li>
         <li class="nav-box bg-accent-gradient shadow">
-          <label role="navigation" class="p-4">
-            <input type="radio" name="nav" class="hidden" />
+          <label class="p-4">
+            <input type="radio" name="nav" class="sr-only" />
             <span class="flex items-center font-semibold text-2xl tracking-wide gap-2 mb-4">
               Interests
               <svg
@@ -128,7 +128,7 @@
                 class="stroke-current linecap-round stroke-2 fill-none size-7 shrink-0"
               >
                 <path d="M5.636 5.636a9 9 0 0 1 13.397 .747l-5.619 5.617l5.619 5.617a9 9 0 1 1 -13.397 -11.981z" />
-                <circle cx="11.5" cy="7.5" r="1" fill="#000000" />
+                <circle cx="11.5" cy="7.5" r="1" fill="currentColor" />
               </svg>
             </span>
             <span class="text-sm">
@@ -167,7 +167,7 @@
               <span class="tag">JavaScript</span>
               <span class="tag">TypeScript</span>
               <span class="tag">MySQL</span>
-              <span class="tag">SQLight</span>
+              <span class="tag">SQLite</span>
               <span class="tag">Bash</span>
               <span class="tag">HTML5</span>
               <span class="tag">CSS3</span>
@@ -818,7 +818,7 @@
           </div>
         </div>
 
-        <!-- wep apps -->
+        <!-- web apps -->
         <div class="content-box p-6 mb-4">
           <h3 class="mb-2 font-black text-lg">Web Apps</h3>
           <p class="mb-8">
@@ -1149,11 +1149,11 @@
           </div>
         </div>
 
-        <!-- Thesises -->
+        <!-- Theses -->
         <div class="content-box p-6 mb-4">
-          <h3 class="mb-2 font-black text-lg">Thesises</h3>
+          <h3 class="mb-2 font-black text-lg">Theses</h3>
           <p class="mb-8">
-            I studied Computer Engineering at the Techninsche Universität Berlin.
+            I studied Computer Engineering at the Technische Universität Berlin.
             In both my Bachelor and Master thesis I trained neural network models for natural language processing,
             showing their semantic capabilities for the German language years before that was called AI and the *-GPT LLMs became popular.
           </p>
@@ -1215,7 +1215,7 @@
                   <h4 class="font-black text-base">Part-of-Speech Tagging with Neural Networks for a Conversational Agent</h4>
                   <div class="text-sm">
                     I proposed a new training corpus for a chatbot that significantly improved the HMM utilized before
-                    and proofed that a neural network based part-of-speech tagger is able to outperform the HMM tagger on known data.
+                    and proved that a neural network based part-of-speech tagger is able to outperform the HMM tagger on known data.
                   </div>
                 </div>
               </a>
@@ -1244,16 +1244,18 @@
             <div class="flex gap-4">
               <a
                 href="https://codepen.io/devmount/pen/VYPKQN"
+                aria-label="CSS-Art Blackberry Q10 on Codepen"
                 target="_blank"
                 class="h-32 w-full hover:bg-increase bg-center rounded"
                 style="background-image: url(img/codepen-blackberry-q10.png)"
-              ><span aria-label="CSS-Art Blackberry Q10 on Codepen" class="hidden"></span></a>
+              ></a>
               <a
                 href="https://codepen.io/devmount/pen/ZYQrBp"
+                aria-label="CSS-Art Purple Tentacle on Codepen"
                 target="_blank"
                 class="h-32 w-full hover:bg-increase bg-center rounded"
                 style="background-image: url(img/codepen-purpur.png)"
-              ><span aria-label="CSS-Art Purple Tentacle on Codepen" class="hidden"></span></a>
+              ></a>
             </div>
           </div>
           <div class="content-box p-6">
@@ -1277,10 +1279,11 @@
             </p>
             <a
               href="https://www.youtube.com/@Panda-Play"
+              aria-label="Youtube channel of PandaPlay"
               target="_blank"
               class="block h-32 w-full hover:bg-increase bg-center rounded"
               style="background-image: url(img/pandaplay.webp)"
-            ><span aria-label="Youtube channel of PandaPlay" class="hidden"></span></a>
+            ></a>
 
           </div>
           <div class="content-box p-6">

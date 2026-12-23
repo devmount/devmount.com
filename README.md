@@ -56,7 +56,7 @@ You can use the following template variables:
 | `{{gh_prs}}`                    | The number of GitHub PRs you created                          | `GITHUB_TOKEN`            |
 | `{{gh_repos_created}}`          | The number of GitHub repositories you created (without forks) | `GITHUB_TOKEN`            |
 | `{{gh_repos_contributed}}`      | The number of foreign GitHub repositories you contributed to  | `GITHUB_TOKEN`            |
-| `{{gh_prs_reviewed}}`           | The number of GitHub PRs you reviewd                          | `GITHUB_TOKEN`            |
+| `{{gh_prs_reviewed}}`           | The number of GitHub PRs you reviewed                         | `GITHUB_TOKEN`            |
 | `{{gh_commits}}`                | The number of commits you did on GitHub                       | `GITHUB_TOKEN`            |
 | `{{gh_stars}}`                  | The number of stars you received on GitHub repositories       | `GITHUB_TOKEN`            |
 | `{{gh_repo:R:commits}}`         | The number of commits of GitHub repository `R`\*              | `GITHUB_TOKEN`            |
