@@ -18,21 +18,6 @@
 
 @font-face {
   font-family: "Inter";
-  src: local("Inter Thin"), local("Inter-Thin"), url("./font/Inter-Thin.ttf");
-  font-weight: 100;
-}
-@font-face {
-  font-family: "Inter";
-  src: local("Inter ExtraLight"), local("Inter-ExtraLight"), url("./font/Inter-ExtraLight.ttf");
-  font-weight: 200;
-}
-@font-face {
-  font-family: "Inter";
-  src: local("Inter Light"), local("Inter-Light"), url("./font/Inter-Light.ttf");
-  font-weight: 300;
-}
-@font-face {
-  font-family: "Inter";
   src: local("Inter Regular"), local("Inter-Regular"), url("./font/Inter-Regular.ttf");
   font-weight: 400;
 }
@@ -53,13 +38,13 @@
 }
 @font-face {
   font-family: "Inter";
-  src: local("Inter ExtraBold"), local("Inter-ExtraBold"), url("./font/Inter-ExtraBold.ttf");
-  font-weight: 800;
-}
-@font-face {
-  font-family: "Inter";
   src: local("Inter Black"), local("Inter-Black"), url("./font/Inter-Black.ttf");
   font-weight: 900;
+}
+@font-face {
+  font-family: "Fira Code";
+  src: local("Fira Code Regular"), local("FiraCode-Regular"), url("./font/FiraCode-Regular.woff2");
+  font-weight: 400;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -368,7 +353,7 @@ details[open] > summary::before {
   font-weight: 900;
 }
 .font-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 .linecap-round {
   stroke-linecap: round;
