@@ -1501,12 +1501,15 @@
           </div>
           <div class="click-box bg-accent-gradient shadow">
             <a
-              class="grid grid-cols-2(1:2) gap-4 w-full !no-underline p-4"
+              class="grid grid-cols-2(1:2) gap-4 items-center w-full !no-underline p-4"
               href="/pgp-hello.asc"
               target="_blank"
             >
               <div class="w-16 font-semibold justify-self-end text-right">PGP</div>
-              <div class="uppercase">{{fingerprint_preview}}</div>
+              <div class="pgp-id font-mono uppercase">
+                <div class="key-id">… {{pgp_key_id}}</div>
+                <div class="fingerprint max-w-25ch">{{pgp_fingerprint}}</div>
+              </div>
             </a>
           </div>
           <div class="click-box bg-accent-gradient shadow">

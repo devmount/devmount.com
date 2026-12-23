@@ -29,7 +29,8 @@ PROFESSION_AGE=$(( ($(date +%s) - $(date +%s -d "$PROFESSION_SINCE_DATE")) / 315
 OPENSOURCE_AGE=$(( ($(date +%s) - $(date +%s -d "$OPENSOURCE_SINCE_DATE")) / 31556952 ))
 COPYRIGHT_YEAR=$(date +%Y -d "$COPYRIGHT_SINCE_DATE")
 GH_YEAR=$(date +%Y -d "$OPENSOURCE_SINCE_DATE")
-FINGERPRINT_PREVIEW="$(echo ${PGP_FINGERPRINT: -16} | sed 's/.\{4\}/& /g')"
+PGP_FINGERPRINT_GROUPED="$(echo $PGP_FINGERPRINT | sed 's/.\{4\}/& /g')"
+PGP_KEY_ID="$(echo ${PGP_FINGERPRINT: -16} | sed 's/.\{4\}/& /g')"
 
 # Build GitHub general stats
 QUERY='{
@@ -100,7 +101,8 @@ sed -i \
   -e "s|{{gh_prs_reviewed}}|$(escape "$GH_PRS_REVIEWED")|g" \
   -e "s|{{gh_commits}}|$(escape "$GH_COMMITS")|g" \
   -e "s|{{gh_stars}}|$(escape "$GH_STARS")|g" \
-  -e "s|{{fingerprint_preview}}|$(escape "$FINGERPRINT_PREVIEW")|g" \
+  -e "s|{{pgp_fingerprint}}|$(escape "$PGP_FINGERPRINT_GROUPED")|g" \
+  -e "s|{{pgp_key_id}}|$(escape "$PGP_KEY_ID")|g" \
   -e "s|{{copyright_year}}|$COPYRIGHT_YEAR|g" \
   "$OUTPUT"
 

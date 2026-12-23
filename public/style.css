@@ -293,6 +293,28 @@ nav:has(.nav-box:nth-child(4) input:checked) ~ section > div:nth-child(4) {
   color: var(--fg);
 }
 
+/* PGP box shows the key ID only, the full fingerprint when hovered or focused (hover devices only) */
+.key-id {
+  display: none;
+  line-height: 1.6;
+}
+@media (hover: hover) {
+  .pgp-id {
+    max-height: 1lh;
+    overflow: hidden;
+    transition: max-height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .click-box:is(:hover, :focus-within) .pgp-id {
+    max-height: 3lh;
+  }
+  .click-box:not(:hover, :focus-within) .key-id {
+    display: block;
+  }
+  .click-box:not(:hover, :focus-within) .fingerprint {
+    display: none;
+  }
+}
+
 /* Collapsible timeline part, toggled by a text aligned with the entries */
 details > summary {
   position: relative;
@@ -344,6 +366,9 @@ details[open] > summary::before {
 }
 .font-black {
   font-weight: 900;
+}
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 .linecap-round {
   stroke-linecap: round;
@@ -520,6 +545,9 @@ details[open] > summary::before {
 }
 .w-full {
   width: 100%;
+}
+.max-w-25ch {
+  max-width: 25ch;
 }
 .before\:h-1\/2::before,
 .h-1\/2 {
