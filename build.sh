@@ -84,7 +84,6 @@ sed -i \
   -e "s|{{pgp_fingerprint_keybase}}|$(escape "$PGP_FINGERPRINT_KEYBASE")|g" \
   -e "s|{{email}}|$(escape "$EMAIL")|g" \
   -e "s|{{url_legal}}|$(escape "$PAGE_URL_LEGAL")|g" \
-  -e "s|{{url_privacy}}|$(escape "$PAGE_URL_PRIVACY")|g" \
   -e "s|{{url_donation}}|$(escape "$PAGE_URL_DONATION")|g" \
   -e "s|{{url_sponsoring}}|$(escape "$PAGE_URL_SPONSORING")|g" \
   "$OUTPUT"

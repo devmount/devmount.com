@@ -43,8 +43,7 @@ You can use the following template variables:
 | `{{pgp_fingerprint_keybase}}`   | The fingerprint of your PGP Key                               | `PGP_FINGERPRINT_KEYBASE` |
 | `{{fingerprint_preview}}`       | The last 16 chars of your PGP Key                             | `PGP_FINGERPRINT_KEYBASE` |
 | `{{email}}`                     | Your contact email address                                    | `EMAIL`                   |
-| `{{url_legal}}`                 | URL to your legal page                                        | `PAGE_URL_LEGAL`          |
-| `{{url_privacy}}`               | URL to your privacy page                                      | `PAGE_URL_PRIVACY`        |
+| `{{url_legal}}`                 | URL to your legal notice and privacy policy page              | `PAGE_URL_LEGAL`          |
 | `{{url_donation}}`              | URL to your donations page                                    | `PAGE_URL_DONATION`       |
 | `{{url_sponsoring}}`            | URL to your sponsoring page                                   | `PAGE_URL_SPONSORING`     |
 | `{{year}}`                      | The current year                                              |                           |
