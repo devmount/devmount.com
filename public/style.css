@@ -234,6 +234,10 @@ nav:has(.nav-box:nth-child(4) input:checked) ~ section > div:nth-child(4) {
   color: var(--bg);
   padding: 0.125rem .25rem;
 }
+.tag-accent2 {
+  background: var(--accent2);
+  color: white;
+}
 
 .border-accent1 {
   border: var(--accent1);
@@ -278,6 +282,50 @@ nav:has(.nav-box:nth-child(4) input:checked) ~ section > div:nth-child(4) {
 }
 .before\:bg-accent-gradient-vertical-reverse::before {
   background-image: var(--accent-gradient-vertical-reverse);
+}
+
+/* Muted timeline descriptions, full text color when hovering their entry */
+.description {
+  color: color-mix(in srgb, var(--fg) 60%, var(--bg-alt));
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.before\:vertical-line:hover .description {
+  color: var(--fg);
+}
+
+/* Collapsible timeline part, toggled by a text aligned with the entries */
+details > summary {
+  position: relative;
+  padding: 0 0 .5rem calc(4.75rem + 4px);
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details > summary:hover .text-accent1 {
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+details[open] > summary .show-more,
+details:not([open]) > summary .show-less {
+  display: none;
+}
+/* Timeline line through the toggle: dashed below the last visible entry when closed, solid when open */
+details > summary::before {
+  content: "";
+  position: absolute;
+  top: .25rem;
+  left: calc(2rem - 1px);
+  width: 2px;
+}
+details:not([open]) > summary::before {
+  height: calc(100% + .5rem);
+  background: repeating-linear-gradient(transparent 0 6px, var(--accent1) 6px 12px);
+}
+details[open] > summary::before {
+  background: var(--accent1);
+  height: calc(100% + 1.5rem);
 }
 
 .hover\:bg-increase {
@@ -445,6 +493,9 @@ nav:has(.nav-box:nth-child(4) input:checked) ~ section > div:nth-child(4) {
 .text-gray {
   color: var(--gray1);
 }
+.text-accent1 {
+  color: var(--accent1);
+}
 .uppercase {
   text-transform: uppercase;
 }
@@ -528,6 +579,9 @@ nav:has(.nav-box:nth-child(4) input:checked) ~ section > div:nth-child(4) {
 }
 .mt-4 {
   margin-top: 1rem
+}
+.mt-6 {
+  margin-top: 1.5rem
 }
 .mt-8 {
   margin-top: 2rem

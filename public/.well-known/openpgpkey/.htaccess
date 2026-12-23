@@ -1,0 +1,5 @@
+# Web Key Directory: mail clients may fetch the key from other origins, and it is served as binary data
+<IfModule mod_headers.c>
+  Header always set Access-Control-Allow-Origin "*"
+</IfModule>
+ForceType application/octet-stream
