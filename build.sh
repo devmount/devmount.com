@@ -6,7 +6,7 @@ set -euo pipefail
 source .env
 
 # constants
-VERSION='1.0.5'
+VERSION='1.1.0'
 GH_API_URL='https://api.github.com/graphql'
 OUTPUT='public/index.tmp.html'
 
