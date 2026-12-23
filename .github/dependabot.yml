@@ -1,0 +1,11 @@
+# Propose updates for the pinned workflow actions, bundled into one monthly PR
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns:
+          - '*'
