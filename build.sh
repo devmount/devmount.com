@@ -36,13 +36,9 @@ QUERY='{
   viewer {
     issues { totalCount }
     pullRequests { totalCount }
-    gists(first: 100) {
-      totalCount
-      nodes { stargazers { totalCount } }
-    }
     repositories(affiliations: OWNER, isFork: false, first: 100) {
       totalCount
-      nodes { stargazers { totalCount } }
+      nodes { stargazerCount }
     }
     repositoriesContributedTo { totalCount }
   }
@@ -54,7 +50,7 @@ GH_ISSUES=$(printf '%s' "$RESULT" | json_get "d['data']['viewer']['issues']['tot
 GH_PRS=$(printf '%s' "$RESULT" | json_get "d['data']['viewer']['pullRequests']['totalCount']")
 GH_REPOS_CREATED=$(printf '%s' "$RESULT" | json_get "len(d['data']['viewer']['repositories']['nodes'])")
 GH_REPOS_CONTRIBUTED=$(printf '%s' "$RESULT" | json_get "d['data']['viewer']['repositoriesContributedTo']['totalCount']")
-GH_STARS=$(printf '%s' "$RESULT" | json_get "reduce(lambda a, c: a + c['stargazers']['totalCount'], d['data']['viewer']['repositories']['nodes'], 0)")
+GH_STARS=$(printf '%s' "$RESULT" | json_get "reduce(lambda a, c: a + c['stargazerCount'], d['data']['viewer']['repositories']['nodes'], 0)")
 
 QUERY_TEMPLATE='_YEAR: contributionsCollection(from: \"YEAR-01-01T00:00:00.000Z\") { totalCommitContributions totalPullRequestReviewContributions }'
 QUERY=''
