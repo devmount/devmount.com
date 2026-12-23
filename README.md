@@ -19,8 +19,8 @@ This projects has two independent parts: **Retrieving the data** and **serving t
    ```
 
 2. Modify the `template.html` file to your needs. You can use template variables which are based on the `.env` entries, in format `{{var_name}}` (see all available template variables in the table below). Make sure to fill in all ENV vars that are a requirement for the template variables you use.
-3. Run `./build.sh` manually or setup any automation to run this file (like cron or GitHub actions). It creates an `index.html` file from the template with all variables replaced. Keep in mind that there are API call limits.
-4. Serve the website by putting the files anywhere you want and calling the generated `index.html` or pointing your web server to the containing directory
+3. Run `./build.sh` manually or setup any automation to run this file (like cron or GitHub actions). It creates a `public/index.html` file from the template with all variables replaced. Keep in mind that there are API call limits.
+4. Serve the website by pointing your web server to the `public/` directory. Only this directory contains files meant to be public, so your `.env` with the GitHub token, the build script and the template stay unreachable from the web.
 
 ## Template variables
 
@@ -56,17 +56,17 @@ You can use the following template variables:
 | `{{gh_prs}}`                    | The number of GitHub PRs you created                          | `GITHUB_TOKEN`            |
 | `{{gh_repos_created}}`          | The number of GitHub repositories you created (without forks) | `GITHUB_TOKEN`            |
 | `{{gh_repos_contributed}}`      | The number of foreign GitHub repositories you contributed to  | `GITHUB_TOKEN`            |
-| `{{gh_prs_reviewed}}`           | The number of GitHub PRs you reviewd                          | `GITHUB_TOKEN`            |
+| `{{gh_prs_reviewed}}`           | The number of GitHub PRs you reviewed                         | `GITHUB_TOKEN`            |
 | `{{gh_commits}}`                | The number of commits you did on GitHub                       | `GITHUB_TOKEN`            |
 | `{{gh_stars}}`                  | The number of stars you received on GitHub repositories       | `GITHUB_TOKEN`            |
-| `{{gh_repo_N_commits}}`         | The number of commits of GitHub repository `N`\*              | `REPOS_GITHUB`            |
-| `{{gh_repo_N_description}}`     | The description of GitHub repository `N`\*                    | `REPOS_GITHUB`            |
-| `{{gh_repo_N_stars}}`           | The number of stars of GitHub repository `N`\*                | `REPOS_GITHUB`            |
-| `{{dev_post_N_reactions}}`      | The number of positive reactions to DEV post `N`\*            | `POSTS_DEV`               |
-| `{{dev_post_N_comments}}`       | The number of comments on DEV post `N`\*                      | `POSTS_DEV`               |
-| `{{dev_post_N_reading_time}}`   | The reading time in minutes of DEV post `N`\*                 | `POSTS_DEV`               |
+| `{{gh_repo:R:commits}}`         | The number of commits of GitHub repository `R`\*              | `GITHUB_TOKEN`            |
+| `{{gh_repo:R:description}}`     | The description of GitHub repository `R`\*                    | `GITHUB_TOKEN`            |
+| `{{gh_repo:R:stars}}`           | The number of stars of GitHub repository `R`\*                | `GITHUB_TOKEN`            |
+| `{{dev_post:P:reactions}}`      | The number of positive reactions to DEV post `P`\*            |                           |
+| `{{dev_post:P:comments}}`       | The number of comments on DEV post `P`\*                      |                           |
+| `{{dev_post:P:reading_time}}`   | The reading time in minutes of DEV post `P`\*                 |                           |
 
-\* Replace `N` with the position of the repository/post in the configured list, beginning with 1. Example: `{{gh_repo_2_description}}` will be replaced with the description of the second repository given in `REPOS_GITHUB` ENV var.
+\* Replace `R` with the repository slug (`owner/name`) and `P` with the DEV post path (`username/post-slug`) or post id. No further configuration needed: the build script collects all repositories and posts used in the template and fetches their data once. Example: `{{gh_repo:devmount/SongDrive:description}}` will be replaced with the description of the SongDrive repository.
 
 ## Final thoughts
 
