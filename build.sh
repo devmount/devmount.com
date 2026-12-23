@@ -63,30 +63,6 @@ RESULT=$(curl -sf -H 'Content-Type: application/json' -H "Authorization: bearer 
 GH_COMMITS=$(printf '%s' "$RESULT" | json_get "reduce(lambda a, c: a + c['totalCommitContributions'], d['data']['viewer'].values(), 0)")
 GH_PRS_REVIEWED=$(printf '%s' "$RESULT" | json_get "reduce(lambda a, c: a + c['totalPullRequestReviewContributions'], d['data']['viewer'].values(), 0)")
 
-# Build GitHub repository stats
-GH_REPOS_LIST=(${REPOS_GITHUB//,/ })
-GH_REPOS_COMMITS=()
-GH_REPOS_STARS=()
-GH_REPOS_DESCRIPTION=()
-for r in "${GH_REPOS_LIST[@]}"; do
-  GH_REPOS_COMMITS+=("$(curl -sf -I -H "Authorization: bearer $GITHUB_TOKEN" "https://api.github.com/repos/$r/commits?per_page=1" | sed -n '/^[Ll]ink:/ s/.*"next".*page=\([0-9]*\).*"last".*/\1/p')")
-  RESULT=$(curl -sf -H "Authorization: bearer $GITHUB_TOKEN" "https://api.github.com/repos/$r")
-  GH_REPOS_STARS+=("$(printf '%s' "$RESULT" | json_get "d['stargazers_count']")")
-  GH_REPOS_DESCRIPTION+=("$(printf '%s' "$RESULT" | json_get "d['description']")")
-done
-
-# Build dev.to post stats
-DEV_POSTS_LIST=(${POSTS_DEV//,/ })
-DEV_POSTS_REACTIONS=()
-DEV_POSTS_COMMENTS=()
-DEV_POSTS_READING_TIME=()
-for p in "${DEV_POSTS_LIST[@]}"; do
-  RESULT=$(curl -sf "https://dev.to/api/articles/$p")
-  DEV_POSTS_REACTIONS+=("$(printf '%s' "$RESULT" | json_get "d['positive_reactions_count']")")
-  DEV_POSTS_COMMENTS+=("$(printf '%s' "$RESULT" | json_get "d['comments_count']")")
-  DEV_POSTS_READING_TIME+=("$(printf '%s' "$RESULT" | json_get "d['reading_time_minutes']")")
-done
-
 # Create a new temporary file from template
 cp template.html "$OUTPUT"
 
@@ -132,21 +108,29 @@ sed -i \
   -e "s|{{copyright_year}}|$COPYRIGHT_YEAR|g" \
   "$OUTPUT"
 
-# Replace GitHub repository specific markers
-for i in $(seq 1 ${#GH_REPOS_LIST[@]}); do
+# Replace GitHub repository markers like {{gh_repo:owner/name:stars}}, for each repository used in the template
+for r in $(grep -o '{{gh_repo:[^:]*' template.html | cut -d: -f2 | sort -u); do
+  COMMITS=$(curl -sf -I -H "Authorization: bearer $GITHUB_TOKEN" "https://api.github.com/repos/$r/commits?per_page=1" | sed -n '/^[Ll]ink:/ s/.*"next".*page=\([0-9]*\).*"last".*/\1/p')
+  RESULT=$(curl -sf -H "Authorization: bearer $GITHUB_TOKEN" "https://api.github.com/repos/$r")
+  DESCRIPTION=$(printf '%s' "$RESULT" | json_get "d['description']")
+  STARS=$(printf '%s' "$RESULT" | json_get "d['stargazers_count']")
   sed -i \
-    -e "s|{{gh_repo_${i}_commits}}|$(escape "${GH_REPOS_COMMITS[((i-1))]}")|g" \
-    -e "s|{{gh_repo_${i}_description}}|$(escape "${GH_REPOS_DESCRIPTION[((i-1))]}")|g" \
-    -e "s|{{gh_repo_${i}_stars}}|$(escape "${GH_REPOS_STARS[((i-1))]}")|g" \
+    -e "s|{{gh_repo:$r:commits}}|$(escape "$COMMITS")|g" \
+    -e "s|{{gh_repo:$r:description}}|$(escape "$DESCRIPTION")|g" \
+    -e "s|{{gh_repo:$r:stars}}|$(escape "$STARS")|g" \
     "$OUTPUT"
 done
 
-# Replace dev.to post specific markers
-for i in $(seq 1 ${#DEV_POSTS_LIST[@]}); do
+# Replace dev.to post markers like {{dev_post:user/slug:reactions}}, for each post used in the template
+for p in $(grep -o '{{dev_post:[^:]*' template.html | cut -d: -f2 | sort -u); do
+  RESULT=$(curl -sf "https://dev.to/api/articles/$p")
+  REACTIONS=$(printf '%s' "$RESULT" | json_get "d['positive_reactions_count']")
+  COMMENTS=$(printf '%s' "$RESULT" | json_get "d['comments_count']")
+  READING_TIME=$(printf '%s' "$RESULT" | json_get "d['reading_time_minutes']")
   sed -i \
-    -e "s|{{dev_post_${i}_reactions}}|$(escape "${DEV_POSTS_REACTIONS[((i-1))]}")|g" \
-    -e "s|{{dev_post_${i}_comments}}|$(escape "${DEV_POSTS_COMMENTS[((i-1))]}")|g" \
-    -e "s|{{dev_post_${i}_reading_time}}|$(escape "${DEV_POSTS_READING_TIME[((i-1))]}")|g" \
+    -e "s|{{dev_post:$p:reactions}}|$(escape "$REACTIONS")|g" \
+    -e "s|{{dev_post:$p:comments}}|$(escape "$COMMENTS")|g" \
+    -e "s|{{dev_post:$p:reading_time}}|$(escape "$READING_TIME")|g" \
     "$OUTPUT"
 done
 
