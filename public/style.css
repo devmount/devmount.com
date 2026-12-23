@@ -284,8 +284,19 @@ nav:has(.nav-box:nth-child(4) input:checked) ~ section > div:nth-child(4) {
   background-image: var(--accent-gradient-vertical-reverse);
 }
 
-/* Collapsible timeline part, toggled by its summary entry */
+/* Muted timeline descriptions, full text color when hovering their entry */
+.description {
+  color: color-mix(in srgb, var(--fg) 60%, var(--bg-alt));
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.before\:vertical-line:hover .description {
+  color: var(--fg);
+}
+
+/* Collapsible timeline part, toggled by a text aligned with the entries */
 details > summary {
+  position: relative;
+  padding: 0 0 .5rem calc(4.75rem + 4px);
   list-style: none;
   cursor: pointer;
 }
@@ -296,23 +307,25 @@ details > summary:hover .text-accent1 {
   text-decoration-line: underline;
   text-underline-offset: 3px;
 }
-details > summary svg {
-  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-details[open] > summary svg {
-  transform: rotate(180deg);
-}
 details[open] > summary .show-more,
 details:not([open]) > summary .show-less {
   display: none;
 }
-/* Keep the fading line short when closed, continue it solid to the first collapsed entry when open */
+/* Timeline line through the toggle: dashed below the last visible entry when closed, solid when open */
+details > summary::before {
+  content: "";
+  position: absolute;
+  top: .25rem;
+  left: calc(2rem - 1px);
+  width: 2px;
+}
 details:not([open]) > summary::before {
-  height: 1rem;
+  height: calc(100% + .5rem);
+  background: repeating-linear-gradient(transparent 0 6px, var(--accent1) 6px 12px);
 }
 details[open] > summary::before {
   background: var(--accent1);
-  height: calc(100% - 2.5rem);
+  height: calc(100% + 1.5rem);
 }
 
 .hover\:bg-increase {
