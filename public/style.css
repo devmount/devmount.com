@@ -189,6 +189,7 @@ ul > li::marker {
   fill: var(--accent2);
 }
 nav ~ section > div.nav-content {
+  visibility: hidden;
   opacity: 0;
   height: 0;
   transition:
@@ -202,6 +203,7 @@ nav:has(.nav-box:nth-child(1) input:checked) ~ section > div:nth-child(1),
 nav:has(.nav-box:nth-child(2) input:checked) ~ section > div:nth-child(2),
 nav:has(.nav-box:nth-child(3) input:checked) ~ section > div:nth-child(3),
 nav:has(.nav-box:nth-child(4) input:checked) ~ section > div:nth-child(4) {
+  visibility: visible;
   opacity: 1;
   height: auto;
   transform: scale(1);
