@@ -77,9 +77,7 @@ sed -i \
   -e "s|{{user_linkedin}}|$(escape "$USER_LINKEDIN")|g" \
   -e "s|{{user_xing}}|$(escape "$USER_XING")|g" \
   -e "s|{{user_stackoverflow}}|$(escape "$USER_STACKOVERFLOW")|g" \
-  -e "s|{{user_keybase}}|$(escape "$USER_KEYBASE")|g" \
   -e "s|{{user_codepen}}|$(escape "$USER_CODEPEN")|g" \
-  -e "s|{{user_x}}|$(escape "$USER_X")|g" \
   -e "s|{{user_matrix}}|$(escape "$USER_MATRIX")|g" \
   -e "s|{{pgp_fingerprint_keybase}}|$(escape "$PGP_FINGERPRINT_KEYBASE")|g" \
   -e "s|{{email}}|$(escape "$EMAIL")|g" \

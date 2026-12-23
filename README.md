@@ -36,9 +36,7 @@ You can use the following template variables:
 | `{{user_linkedin}}`             | Your LinkedIn username                                        | `USER_LINKEDIN`           |
 | `{{user_xing}}`                 | Your Xing username                                            | `USER_XING`               |
 | `{{user_stackoverflow}}`        | Your StackOverflow username                                   | `USER_STACKOVERFLOW`      |
-| `{{user_keybase}}`              | Your Keybase username                                         | `USER_KEYBASE`            |
 | `{{user_codepen}}`              | Your Codepen username                                         | `USER_CODEPEN`            |
-| `{{user_x}}`                    | Your X username                                               | `USER_X`                  |
 | `{{user_matrix}}`               | Your Matrix @username:server                                  | `USER_MATRIX`             |
 | `{{pgp_fingerprint_keybase}}`   | The fingerprint of your PGP Key                               | `PGP_FINGERPRINT_KEYBASE` |
 | `{{fingerprint_preview}}`       | The last 16 chars of your PGP Key                             | `PGP_FINGERPRINT_KEYBASE` |
