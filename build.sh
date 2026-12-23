@@ -8,7 +8,7 @@ source .env
 # constants
 VERSION='1.0.5'
 GH_API_URL='https://api.github.com/graphql'
-OUTPUT='index.tmp.html'
+OUTPUT='public/index.tmp.html'
 
 # Read JSON from stdin and print the given Python expression evaluated on it as d
 json_get() {
@@ -135,4 +135,4 @@ for p in $(grep -o '{{dev_post:[^:]*' template.html | cut -d: -f2 | sort -u); do
 done
 
 # Swap the finished page in atomically
-mv "$OUTPUT" index.html
+mv "$OUTPUT" public/index.html

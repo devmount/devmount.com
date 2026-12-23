@@ -19,8 +19,8 @@ This projects has two independent parts: **Retrieving the data** and **serving t
    ```
 
 2. Modify the `template.html` file to your needs. You can use template variables which are based on the `.env` entries, in format `{{var_name}}` (see all available template variables in the table below). Make sure to fill in all ENV vars that are a requirement for the template variables you use.
-3. Run `./build.sh` manually or setup any automation to run this file (like cron or GitHub actions). It creates an `index.html` file from the template with all variables replaced. Keep in mind that there are API call limits.
-4. Serve the website by putting the files anywhere you want and calling the generated `index.html` or pointing your web server to the containing directory
+3. Run `./build.sh` manually or setup any automation to run this file (like cron or GitHub actions). It creates a `public/index.html` file from the template with all variables replaced. Keep in mind that there are API call limits.
+4. Serve the website by pointing your web server to the `public/` directory. Only this directory contains files meant to be public, so your `.env` with the GitHub token, the build script and the template stay unreachable from the web.
 
 ## Template variables
 
