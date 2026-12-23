@@ -234,6 +234,10 @@ nav:has(.nav-box:nth-child(4) input:checked) ~ section > div:nth-child(4) {
   color: var(--bg);
   padding: 0.125rem .25rem;
 }
+.tag-accent2 {
+  background: var(--accent2);
+  color: white;
+}
 
 .border-accent1 {
   border: var(--accent1);
@@ -278,6 +282,37 @@ nav:has(.nav-box:nth-child(4) input:checked) ~ section > div:nth-child(4) {
 }
 .before\:bg-accent-gradient-vertical-reverse::before {
   background-image: var(--accent-gradient-vertical-reverse);
+}
+
+/* Collapsible timeline part, toggled by its summary entry */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details > summary:hover .text-accent1 {
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+details > summary svg {
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+details[open] > summary svg {
+  transform: rotate(180deg);
+}
+details[open] > summary .show-more,
+details:not([open]) > summary .show-less {
+  display: none;
+}
+/* Keep the fading line short when closed, continue it solid to the first collapsed entry when open */
+details:not([open]) > summary::before {
+  height: 1rem;
+}
+details[open] > summary::before {
+  background: var(--accent1);
+  height: calc(100% - 2.5rem);
 }
 
 .hover\:bg-increase {
@@ -445,6 +480,9 @@ nav:has(.nav-box:nth-child(4) input:checked) ~ section > div:nth-child(4) {
 .text-gray {
   color: var(--gray1);
 }
+.text-accent1 {
+  color: var(--accent1);
+}
 .uppercase {
   text-transform: uppercase;
 }
@@ -528,6 +566,9 @@ nav:has(.nav-box:nth-child(4) input:checked) ~ section > div:nth-child(4) {
 }
 .mt-4 {
   margin-top: 1rem
+}
+.mt-6 {
+  margin-top: 1.5rem
 }
 .mt-8 {
   margin-top: 2rem
