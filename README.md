@@ -38,8 +38,7 @@ You can use the following template variables:
 | `{{user_stackoverflow}}`        | Your StackOverflow username                                   | `USER_STACKOVERFLOW`      |
 | `{{user_codepen}}`              | Your Codepen username                                         | `USER_CODEPEN`            |
 | `{{user_matrix}}`               | Your Matrix @username:server                                  | `USER_MATRIX`             |
-| `{{pgp_fingerprint_keybase}}`   | The fingerprint of your PGP Key                               | `PGP_FINGERPRINT_KEYBASE` |
-| `{{fingerprint_preview}}`       | The last 16 chars of your PGP Key                             | `PGP_FINGERPRINT_KEYBASE` |
+| `{{fingerprint_preview}}`       | The last 16 chars of your PGP Key                             | `PGP_FINGERPRINT`         |
 | `{{email}}`                     | Your contact email address                                    | `EMAIL`                   |
 | `{{url_legal}}`                 | URL to your legal notice and privacy policy page              | `PAGE_URL_LEGAL`          |
 | `{{url_donation}}`              | URL to your donations page                                    | `PAGE_URL_DONATION`       |
