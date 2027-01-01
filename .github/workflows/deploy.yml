@@ -22,7 +22,7 @@ jobs:
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: Push Build files to production environment
-      uses: burnett01/rsync-deployments@b8733f9f81fe2d9c29b756e57cd373429be7bae2 # 9.0.4
+      uses: burnett01/rsync-deployments@eea155aea7bed53cd41c724362db5d4bb0020653 # 10.0.0
       with:
         switches: -avzr --exclude '.git*' --exclude '.env.*'
         remote_path: ${{ secrets.DEPLOY_PATH }}
